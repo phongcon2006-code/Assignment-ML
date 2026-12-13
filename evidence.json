@@ -1,0 +1,668 @@
+{
+ "note": "Development blocks only. The 92 test blocks are not loaded.",
+ "nested_selection": {
+  "design": "One stratified 5-fold outer run (seed 2026); each outer training subset independently searches the fixed 74-setting grid using one stratified 5-fold inner run (seed 42). Winner refitted on the whole outer training subset.",
+  "candidate_count": 74,
+  "outer_mean_f1": 0.8743443484619956,
+  "all_alert_outer_mean_f1": 0.5381224489795919,
+  "pooled_outer": {
+   "tn": 216,
+   "fp": 14,
+   "fn": 19,
+   "tp": 115,
+   "f1": 0.8745247148288974,
+   "recall": 0.8582089552238806,
+   "false_positive_rate": 0.06086956521739131
+  },
+  "all_alert_pooled": {
+   "tn": 0,
+   "fp": 230,
+   "fn": 0,
+   "tp": 134,
+   "f1": 0.5381526104417671,
+   "recall": 1.0,
+   "false_positive_rate": 1.0
+  },
+  "folds": [
+   {
+    "outer_fold": 1,
+    "n_outer_train": 291,
+    "n_outer_validation": 73,
+    "winner": {
+     "family": "Logistic regression",
+     "row": "L1",
+     "col": "C=0.3"
+    },
+    "inner_mean_f1": 0.900587789728829,
+    "outer": {
+     "tn": 45,
+     "fp": 1,
+     "fn": 4,
+     "tp": 23,
+     "f1": 0.9019607843137255,
+     "recall": 0.8518518518518519,
+     "false_positive_rate": 0.021739130434782608
+    },
+    "all_alert_f1": 0.54
+   },
+   {
+    "outer_fold": 2,
+    "n_outer_train": 291,
+    "n_outer_validation": 73,
+    "winner": {
+     "family": "Logistic regression",
+     "row": "L2",
+     "col": "C=1"
+    },
+    "inner_mean_f1": 0.9146278959640572,
+    "outer": {
+     "tn": 42,
+     "fp": 4,
+     "fn": 3,
+     "tp": 24,
+     "f1": 0.8727272727272727,
+     "recall": 0.8888888888888888,
+     "false_positive_rate": 0.08695652173913043
+    },
+    "all_alert_f1": 0.54
+   },
+   {
+    "outer_fold": 3,
+    "n_outer_train": 291,
+    "n_outer_validation": 73,
+    "winner": {
+     "family": "Logistic regression",
+     "row": "L2",
+     "col": "C=0.3"
+    },
+    "inner_mean_f1": 0.9278492239467848,
+    "outer": {
+     "tn": 43,
+     "fp": 3,
+     "fn": 6,
+     "tp": 21,
+     "f1": 0.8235294117647058,
+     "recall": 0.7777777777777778,
+     "false_positive_rate": 0.06521739130434782
+    },
+    "all_alert_f1": 0.54
+   },
+   {
+    "outer_fold": 4,
+    "n_outer_train": 291,
+    "n_outer_validation": 73,
+    "winner": {
+     "family": "Decision tree",
+     "row": "min leaf 10",
+     "col": "depth 3"
+    },
+    "inner_mean_f1": 0.903479654108056,
+    "outer": {
+     "tn": 44,
+     "fp": 2,
+     "fn": 4,
+     "tp": 23,
+     "f1": 0.8846153846153846,
+     "recall": 0.8518518518518519,
+     "false_positive_rate": 0.043478260869565216
+    },
+    "all_alert_f1": 0.54
+   },
+   {
+    "outer_fold": 5,
+    "n_outer_train": 292,
+    "n_outer_validation": 72,
+    "winner": {
+     "family": "Logistic regression",
+     "row": "L1",
+     "col": "C=3"
+    },
+    "inner_mean_f1": 0.908008993590389,
+    "outer": {
+     "tn": 42,
+     "fp": 4,
+     "fn": 2,
+     "tp": 24,
+     "f1": 0.8888888888888888,
+     "recall": 0.9230769230769231,
+     "false_positive_rate": 0.08695652173913043
+    },
+    "all_alert_f1": 0.5306122448979592
+   }
+  ]
+ },
+ "finalist_comparison": {
+  "design": "Descriptive paired comparisons using the same 50 original validation folds and the previously selected winner in each family. Folds overlap and the settings were selected on these data; counts are not a significance test.",
+  "selected_family": "Logistic regression",
+  "comparisons": {
+   "Decision tree": {
+    "mean_f1_difference": 0.00289329803159462,
+    "higher_folds": 24,
+    "tied_folds": 2,
+    "lower_folds": 24
+   },
+   "Neural network": {
+    "mean_f1_difference": 0.0031492959163889832,
+    "higher_folds": 22,
+    "tied_folds": 12,
+    "lower_folds": 16
+   }
+  }
+ },
+ "leave_one_inspector_out": {
+  "design": "Leave one entire inspector out, excluding inspector ID from the predictors. All 364 development blocks receive one prediction in each scenario. Fixed L1 logistic specification selected previously on these development data; this tests sensitivity to grouping and season, not an external evaluation.",
+  "n_inspectors": 11,
+  "with_season": {
+   "pooled": {
+    "tn": 219,
+    "fp": 11,
+    "fn": 13,
+    "tp": 121,
+    "f1": 0.9097744360902256,
+    "recall": 0.9029850746268657,
+    "false_positive_rate": 0.04782608695652174
+   },
+   "each_inspector": {
+    "1": {
+     "tn": 9,
+     "fp": 0,
+     "fn": 2,
+     "tp": 8,
+     "f1": 0.8888888888888888,
+     "recall": 0.8,
+     "false_positive_rate": 0.0
+    },
+    "2": {
+     "tn": 28,
+     "fp": 0,
+     "fn": 1,
+     "tp": 15,
+     "f1": 0.967741935483871,
+     "recall": 0.9375,
+     "false_positive_rate": 0.0
+    },
+    "3": {
+     "tn": 23,
+     "fp": 0,
+     "fn": 2,
+     "tp": 15,
+     "f1": 0.9375,
+     "recall": 0.8823529411764706,
+     "false_positive_rate": 0.0
+    },
+    "4": {
+     "tn": 26,
+     "fp": 1,
+     "fn": 3,
+     "tp": 9,
+     "f1": 0.8181818181818182,
+     "recall": 0.75,
+     "false_positive_rate": 0.037037037037037035
+    },
+    "5": {
+     "tn": 28,
+     "fp": 1,
+     "fn": 1,
+     "tp": 10,
+     "f1": 0.9090909090909091,
+     "recall": 0.9090909090909091,
+     "false_positive_rate": 0.034482758620689655
+    },
+    "6": {
+     "tn": 29,
+     "fp": 2,
+     "fn": 1,
+     "tp": 14,
+     "f1": 0.9032258064516129,
+     "recall": 0.9333333333333333,
+     "false_positive_rate": 0.06451612903225806
+    },
+    "7": {
+     "tn": 16,
+     "fp": 3,
+     "fn": 0,
+     "tp": 12,
+     "f1": 0.8888888888888888,
+     "recall": 1.0,
+     "false_positive_rate": 0.15789473684210525
+    },
+    "8": {
+     "tn": 13,
+     "fp": 1,
+     "fn": 1,
+     "tp": 13,
+     "f1": 0.9285714285714286,
+     "recall": 0.9285714285714286,
+     "false_positive_rate": 0.07142857142857142
+    },
+    "9": {
+     "tn": 24,
+     "fp": 1,
+     "fn": 1,
+     "tp": 8,
+     "f1": 0.8888888888888888,
+     "recall": 0.8888888888888888,
+     "false_positive_rate": 0.04
+    },
+    "10": {
+     "tn": 13,
+     "fp": 2,
+     "fn": 1,
+     "tp": 9,
+     "f1": 0.8571428571428571,
+     "recall": 0.9,
+     "false_positive_rate": 0.13333333333333333
+    },
+    "11": {
+     "tn": 10,
+     "fp": 0,
+     "fn": 0,
+     "tp": 8,
+     "f1": 1.0,
+     "recall": 1.0,
+     "false_positive_rate": 0.0
+    }
+   },
+   "each_season": {
+    "autumn": {
+     "tn": 68,
+     "fp": 2,
+     "fn": 8,
+     "tp": 22,
+     "f1": 0.8148148148148148,
+     "recall": 0.7333333333333333,
+     "false_positive_rate": 0.02857142857142857
+    },
+    "spring": {
+     "tn": 58,
+     "fp": 5,
+     "fn": 1,
+     "tp": 8,
+     "f1": 0.7272727272727273,
+     "recall": 0.8888888888888888,
+     "false_positive_rate": 0.07936507936507936
+    },
+    "summer": {
+     "tn": 7,
+     "fp": 3,
+     "fn": 3,
+     "tp": 91,
+     "f1": 0.9680851063829787,
+     "recall": 0.9680851063829787,
+     "false_positive_rate": 0.3
+    },
+    "winter": {
+     "tn": 86,
+     "fp": 1,
+     "fn": 1,
+     "tp": 0,
+     "f1": 0.0,
+     "recall": 0.0,
+     "false_positive_rate": 0.011494252873563218
+    }
+   }
+  },
+  "without_season": {
+   "pooled": {
+    "tn": 220,
+    "fp": 10,
+    "fn": 22,
+    "tp": 112,
+    "f1": 0.875,
+    "recall": 0.835820895522388,
+    "false_positive_rate": 0.043478260869565216
+   },
+   "each_inspector": {
+    "1": {
+     "tn": 9,
+     "fp": 0,
+     "fn": 4,
+     "tp": 6,
+     "f1": 0.75,
+     "recall": 0.6,
+     "false_positive_rate": 0.0
+    },
+    "2": {
+     "tn": 27,
+     "fp": 1,
+     "fn": 1,
+     "tp": 15,
+     "f1": 0.9375,
+     "recall": 0.9375,
+     "false_positive_rate": 0.03571428571428571
+    },
+    "3": {
+     "tn": 23,
+     "fp": 0,
+     "fn": 2,
+     "tp": 15,
+     "f1": 0.9375,
+     "recall": 0.8823529411764706,
+     "false_positive_rate": 0.0
+    },
+    "4": {
+     "tn": 27,
+     "fp": 0,
+     "fn": 2,
+     "tp": 10,
+     "f1": 0.9090909090909091,
+     "recall": 0.8333333333333334,
+     "false_positive_rate": 0.0
+    },
+    "5": {
+     "tn": 28,
+     "fp": 1,
+     "fn": 1,
+     "tp": 10,
+     "f1": 0.9090909090909091,
+     "recall": 0.9090909090909091,
+     "false_positive_rate": 0.034482758620689655
+    },
+    "6": {
+     "tn": 30,
+     "fp": 1,
+     "fn": 2,
+     "tp": 13,
+     "f1": 0.896551724137931,
+     "recall": 0.8666666666666667,
+     "false_positive_rate": 0.03225806451612903
+    },
+    "7": {
+     "tn": 15,
+     "fp": 4,
+     "fn": 2,
+     "tp": 10,
+     "f1": 0.7692307692307693,
+     "recall": 0.8333333333333334,
+     "false_positive_rate": 0.21052631578947367
+    },
+    "8": {
+     "tn": 13,
+     "fp": 1,
+     "fn": 3,
+     "tp": 11,
+     "f1": 0.8461538461538461,
+     "recall": 0.7857142857142857,
+     "false_positive_rate": 0.07142857142857142
+    },
+    "9": {
+     "tn": 24,
+     "fp": 1,
+     "fn": 2,
+     "tp": 7,
+     "f1": 0.8235294117647058,
+     "recall": 0.7777777777777778,
+     "false_positive_rate": 0.04
+    },
+    "10": {
+     "tn": 14,
+     "fp": 1,
+     "fn": 3,
+     "tp": 7,
+     "f1": 0.7777777777777778,
+     "recall": 0.7,
+     "false_positive_rate": 0.06666666666666667
+    },
+    "11": {
+     "tn": 10,
+     "fp": 0,
+     "fn": 0,
+     "tp": 8,
+     "f1": 1.0,
+     "recall": 1.0,
+     "false_positive_rate": 0.0
+    }
+   },
+   "each_season": {
+    "autumn": {
+     "tn": 68,
+     "fp": 2,
+     "fn": 7,
+     "tp": 23,
+     "f1": 0.8363636363636363,
+     "recall": 0.7666666666666667,
+     "false_positive_rate": 0.02857142857142857
+    },
+    "spring": {
+     "tn": 57,
+     "fp": 6,
+     "fn": 0,
+     "tp": 9,
+     "f1": 0.75,
+     "recall": 1.0,
+     "false_positive_rate": 0.09523809523809523
+    },
+    "summer": {
+     "tn": 10,
+     "fp": 0,
+     "fn": 14,
+     "tp": 80,
+     "f1": 0.9195402298850575,
+     "recall": 0.851063829787234,
+     "false_positive_rate": 0.0
+    },
+    "winter": {
+     "tn": 85,
+     "fp": 2,
+     "fn": 1,
+     "tp": 0,
+     "f1": 0.0,
+     "recall": 0.0,
+     "false_positive_rate": 0.022988505747126436
+    }
+   }
+  }
+ },
+ "flexibility_sensitivity": {
+  "design": "Re-run the fixed logistic model on the identical 50 development validation folds with the two flagged flexibility readings retained. All other cleaning, imputation, scaling and features match the original analysis.",
+  "n_restored": 2,
+  "cleaned_mean_f1": 0.9008311286725281,
+  "retained_mean_f1": 0.9008311286725281,
+  "development_max_below_limit": 40.4529810930904,
+  "restored_value": 91.1579130126406
+ },
+ "finalists_cv": {
+  "Logistic regression": {
+   "f1": [
+    0.9008311286725281,
+    0.042130057685008875
+   ],
+   "recall": [
+    0.8892307692307692,
+    0.061830293570726176
+   ],
+   "precision": [
+    0.9152700913689852,
+    0.043283922297240644
+   ],
+   "roc_auc": [
+    0.9777492877492878,
+    0.01766536514192729
+   ],
+   "accuracy": [
+    0.9285121765601219,
+    0.029147785099650315
+   ]
+  },
+  "Decision tree": {
+   "f1": [
+    0.8979378306409334,
+    0.03641100407280918
+   ],
+   "recall": [
+    0.9356410256410257,
+    0.04209462208096831
+   ],
+   "precision": [
+    0.8652502821664388,
+    0.053039381840651996
+   ],
+   "roc_auc": [
+    0.9462613031091293,
+    0.026755494530488734
+   ],
+   "accuracy": [
+    0.9214003044140031,
+    0.028708416375583346
+   ]
+  },
+  "Neural network": {
+   "f1": [
+    0.8976818327561391,
+    0.038471884995221944
+   ],
+   "recall": [
+    0.8690598290598289,
+    0.0677247229264912
+   ],
+   "precision": [
+    0.9323896898121931,
+    0.037845655707004704
+   ],
+   "roc_auc": [
+    0.9750421156942898,
+    0.018622071777847544
+   ],
+   "accuracy": [
+    0.9279718417047184,
+    0.025141759021595537
+   ]
+  }
+ },
+ "tree_distinct_scores": [
+  0.0365,
+  0.6774,
+  0.7805,
+  1.0
+ ],
+ "season_as_number_f1": 0.8727525988943021,
+ "season_as_categories_f1": 0.9008311286725281,
+ "corr": {
+  "flex_debris": 0.9719800077645709,
+  "flex_failure": 0.6769498741196244,
+  "debris_failure": 0.7210869255755017
+ },
+ "substitution": {
+  "all": {
+   "f1": 0.9008311286725281,
+   "weights": {
+    "infrastructure_age": 0.05056671327923258,
+    "surface_debris": 1.6162916012393764,
+    "asset_density": 0.814167062271262,
+    "inspection_season_spring": -1.0576187517077906,
+    "inspection_season_summer": 2.3594085619260166,
+    "inspection_season_winter": -1.2213636617878323,
+    "inspection_window_night": -0.38419309221035675
+   }
+  },
+  "without_debris": {
+   "f1": 0.8995097015455644,
+   "weights": {
+    "material_flexibility": 1.1326036650028988,
+    "infrastructure_age": 0.2712175959490115,
+    "asset_density": 1.0728796230833098,
+    "inspection_season_spring": -0.9644581142018785,
+    "inspection_season_summer": 2.3587449569410324,
+    "inspection_season_winter": -1.2924657685228365,
+    "inspection_window_night": -0.4248648430747727
+   }
+  },
+  "without_density": {
+   "f1": 0.8994942154136899,
+   "weights": {
+    "recent_precipitation": 0.5678657243561744,
+    "surface_debris": 1.8413455807006784,
+    "moisture_stress": 0.03356288169153462,
+    "inspection_season_spring": -1.0004181744256528,
+    "inspection_season_summer": 2.376398454555462,
+    "inspection_season_winter": -1.2963458516085375,
+    "inspection_window_night": -0.3502118914232004
+   }
+  }
+ },
+ "thresholds": {
+  "0.5": {
+   "caught": 120,
+   "false_alarms": 11,
+   "alerts": 131,
+   "f1": 0.9056603773584906
+  },
+  "0.4": {
+   "caught": 124,
+   "false_alarms": 16,
+   "alerts": 140,
+   "f1": 0.9051094890510949
+  },
+  "0.3": {
+   "caught": 130,
+   "false_alarms": 22,
+   "alerts": 152,
+   "f1": 0.9090909090909091
+  },
+  "0.2": {
+   "caught": 130,
+   "false_alarms": 33,
+   "alerts": 163,
+   "f1": 0.8754208754208754
+  }
+ },
+ "typical_block_risk": {
+  "winter": 0.0679611238900528,
+  "spring": 0.07909597884658255,
+  "summer": 0.7235887736676877,
+  "autumn": 0.19828067022460558
+ },
+ "intercept": -0.8455051214796511,
+ "moisture_steps": {
+  "step": 0.01,
+  "all_multiples": true,
+  "distinct": 27
+ },
+ "night_vs_day": {
+  "winter": {
+   "night": 0.0,
+   "day": 0.017543859649122806,
+   "n_night": 31,
+   "n_day": 57
+  },
+  "spring": {
+   "night": 0.125,
+   "day": 0.125,
+   "n_night": 32,
+   "n_day": 40
+  },
+  "summer": {
+   "night": 0.8571428571428571,
+   "day": 0.927536231884058,
+   "n_night": 35,
+   "n_day": 69
+  },
+  "autumn": {
+   "night": 0.26666666666666666,
+   "day": 0.32727272727272727,
+   "n_night": 45,
+   "n_day": 55
+  }
+ },
+ "night_permutation": {
+  "excess_failures": -3.4868881118881108,
+  "n_perm": 20000,
+  "seed": 0,
+  "p_one_sided": 0.1678,
+  "p_two_sided": 0.3356
+ },
+ "missing_dev": {
+  "cells": 9,
+  "columns": 5
+ },
+ "fold_sizes": {
+  "validate": [
+   72,
+   73
+  ],
+  "train": [
+   292,
+   291
+  ]
+ }
+}
